@@ -183,7 +183,7 @@ files (`libdbus-1-dev` on Debian and Ubuntu). They have only been tested on macO
 
 ## More detail
 
-[LOCAL-CHANGES.md](https://github.com/sg448/goxlr-utility/blob/local-changes/LOCAL-CHANGES.md)
+[FORK-NOTES.md](https://github.com/sg448/goxlr-utility/blob/local-changes/FORK-NOTES.md)
 holds the working notes: every change and why it was made, how the sample output works, how the
 changes were tested without listening, and the pitfalls met along the way. Each change is also a
 commit of its own, with its reason in the commit message.
@@ -197,7 +197,11 @@ unless they also happen with the official release.
 ## Contributing and license
 
 Contributions are welcome under this fork's
-[AI policy](https://github.com/sg448/goxlr-utility/blob/local-changes/AI_POLICY.md). The GoXLR
-Utility is released under the
+[AI policy](https://github.com/sg448/goxlr-utility/blob/local-changes/AI_POLICY.md). Please say
+in the pull request what your change does, why, and how you tested it. There's no need to edit
+FORK-NOTES.md: it is brought up to date when your pull request is merged. If your change alters
+something this README describes, such as an install step, you're welcome to update it.
+
+The GoXLR Utility is released under the
 [MIT license](https://github.com/sg448/goxlr-utility/blob/local-changes/LICENSE), and this fork
 keeps it.
