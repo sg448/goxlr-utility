@@ -81,6 +81,16 @@ when rendering to memory only. Live speech hands the utterance straight to AVSpe
 
 - **A recording starts where the sound does.** Recording begins once the sound passes -45
   (momentary loudness), so there is no silence at the front, whatever the advance buffer is set to.
+- **macOS can ask for the microphone.** From Aaron Ramirez's pull request 1. The app's
+  `Info.plist` had no `NSMicrophoneUsageDescription`, and without one macOS refuses the daemon
+  every input without asking, so every recording comes out silent and is thrown away. The package
+  template (`ci/macos/Info.plist.template.xml`) now has it, and the README's install steps add it
+  to the official app and sign the app again, ad hoc. This Mac doesn't need that step and hasn't
+  had it: it has recorded without a break since 2023, on the official app too, under a permission
+  macOS gave an earlier version. Signing the app again could disturb that permission, and because
+  an ad hoc signature covers the daemon inside the app, macOS might then ask after every install.
+  So `goxlr-install-daemon` doesn't touch `Info.plist` or the signature. If recording here ever
+  stops, with "No Noise Received" in the daemon's log, do the README's step and allow the prompt.
 
 ## Settings
 

@@ -118,6 +118,10 @@ Utility app. Everything else is the official app.
 
    PlistBuddy says the entry already exists if this was done before; that's fine. Reinstalling
    the official app removes it.
+
+   Skip this step if holding a sample button already records. Some Macs allowed the microphone
+   under an earlier version, and signing the app again changes how macOS identifies it, so macOS
+   may ask again, here and after each later reinstall.
 7. Open the GoXLR Utility app, which starts the daemon again. macOS sometimes refuses the first
    start after a program file has changed; if the daemon doesn't start, wait ten seconds and open
    the app again. When macOS asks whether GoXLR Utility may use the microphone, allow it.
