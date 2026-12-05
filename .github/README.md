@@ -29,6 +29,10 @@ download links lead to the official releases, which don't include these fixes.
   before going back to the start.
 - **A recording starts where the sound does.** Recording begins once the sound passes a loudness
   of -45 (momentary), so there is no silence at the front.
+- **Recordings play back as they were made.** The project turns each new recording up or down to
+  the same loudness when it plays, so a quiet recording came back loud, background noise and all.
+  A recording now plays at the level it was recorded. The project's levelling can be switched back
+  on; see "Settings".
 - **Gap-free looped samples.** This is the project's own fix, which this fork includes ahead of its
   next release.
 
@@ -158,6 +162,8 @@ environment variable, which the daemon reads when it starts:
   `best` for your screen reader whenever one is running. Without it, macOS uses Apple's speech
   engine and other systems use `best`.
 - `GOXLR_RECORD_THRESHOLD_DB`, default `-45`: how loud a sound must be to start a recording.
+- `GOXLR_RECORD_NORMALISE`, default off: `on` gives each new recording the project's levelling, a
+  playback gain which brings it to -23 LUFS.
 
 To try a value, set it for the login session, then stop the daemon (step 4) and open the app:
 

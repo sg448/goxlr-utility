@@ -355,8 +355,11 @@ impl BufferedRecorder {
                 if value > 200. {
                     debug!("Received Noise too quiet, cannot handle sanely, Cancelling.");
                     fs::remove_file(path)?;
-                } else {
+                } else if Self::normalise_recordings() {
                     state.gain.store(value, Ordering::Relaxed);
+                } else {
+                    // Played back at the level it was recorded.
+                    state.gain.store(1.0, Ordering::Relaxed);
                 }
             }
         }
@@ -421,6 +424,13 @@ impl BufferedRecorder {
         }
 
         Ok(false)
+    }
+
+    /// Whether a new recording is given the gain which brings it to -23 LUFS when played, which
+    /// boosts a quiet recording, and its background, by up to 46dB. Off unless
+    /// GOXLR_RECORD_NORMALISE is `on`, so that a recording plays back as it was made.
+    fn normalise_recordings() -> bool {
+        std::env::var("GOXLR_RECORD_NORMALISE").is_ok_and(|value| value.eq_ignore_ascii_case("on"))
     }
 
     fn locate_device(&self) -> Option<String> {

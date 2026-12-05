@@ -81,6 +81,13 @@ when rendering to memory only. Live speech hands the utterance straight to AVSpe
 
 - **A recording starts where the sound does.** Recording begins once the sound passes -45
   (momentary loudness), so there is no silence at the front, whatever the advance buffer is set to.
+- **A recording plays back as it was made.** The project gives each new recording a playback gain
+  which brings it to -23 LUFS, boosting a quiet one by up to 46dB. Its background came up with it,
+  and since only loudness is measured, not peaks, a sharp sound in it could clip. A new recording
+  now keeps a gain of 1; `GOXLR_RECORD_NORMALISE=on` brings back the project's levelling (see
+  "Settings"). The file was never changed either way: the gain is kept with the sample in the
+  profile, so samples recorded before this keep the gain they were given. Samples added from files
+  are still levelled, as before.
 - **macOS can ask for the microphone.** From Aaron Ramirez's pull request 1. The app's
   `Info.plist` had no `NSMicrophoneUsageDescription`, and without one macOS refuses the daemon
   every input without asking, so every recording comes out silent and is thrown away. The package
@@ -105,6 +112,8 @@ an environment variable, which the daemon reads when it starts:
   `AVSpeech`), or `best` for the user's screen reader when one is running and a speech engine
   otherwise. Without it, macOS uses AVSpeech and other systems use `best`.
 - `GOXLR_RECORD_THRESHOLD_DB`, default `-45`: how loud a sound must be to start a recording.
+- `GOXLR_RECORD_NORMALISE`, default off: `on` gives each new recording the project's levelling, a
+  playback gain which brings it to -23 LUFS.
 
 To try a value, set it for the login session and restart the daemon:
 
