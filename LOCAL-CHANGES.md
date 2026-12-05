@@ -87,7 +87,9 @@ when rendering to memory only. Live speech hands the utterance straight to AVSpe
   now keeps a gain of 1; `GOXLR_RECORD_NORMALISE=on` brings back the project's levelling (see
   "Settings"). The file was never changed either way: the gain is kept with the sample in the
   profile, so samples recorded before this keep the gain they were given. Samples added from files
-  are still levelled, as before.
+  are still levelled, as before, and that is deliberate: a file can arrive at any level, but a
+  recording is made at the level chosen while making it, through the GoXLR's own routing and
+  faders. Tried by ear on 2026-12-05 and kept.
 - **macOS can ask for the microphone.** From Aaron Ramirez's pull request 1. The app's
   `Info.plist` had no `NSMicrophoneUsageDescription`. Where macOS counts the daemon as part of the
   app, it then refuses the daemon every input without asking, so every recording comes out silent
